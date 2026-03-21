@@ -6,7 +6,7 @@ const UserSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
   education: { type: String },
-  institution: { type: String },
+  institution: { type: String }
 }, { timestamps: true });
 
 UserSchema.methods.matchPassword = async function(enteredPassword) {

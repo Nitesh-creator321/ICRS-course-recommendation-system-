@@ -5,7 +5,7 @@ const client = axios.create({
 });
 
 client.interceptors.request.use((config) => {
-  const userInfo = JSON.parse(localStorage.getItem('userInfo'));
+  const userInfo = JSON.parse(sessionStorage.getItem('userInfo'));
   if (userInfo && userInfo.token) {
     config.headers.Authorization = `Bearer ${userInfo.token}`;
   }

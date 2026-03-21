@@ -18,7 +18,7 @@ export default function Dashboard() {
 
   const fetchDashboard = async () => {
     try {
-      const { data } = await client.get('/enrollments/my-courses');
+      const { data } = await client.get('/enrollments');
       setEnrollments(data);
     } catch (err) {
       console.error(err);

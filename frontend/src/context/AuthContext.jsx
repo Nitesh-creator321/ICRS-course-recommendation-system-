@@ -9,7 +9,7 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const initializeAuth = async () => {
-      const userInfoStr = localStorage.getItem('userInfo');
+      const userInfoStr = sessionStorage.getItem('userInfo');
       if (userInfoStr) {
         try {
           const cachedUser = JSON.parse(userInfoStr);
@@ -20,9 +20,9 @@ export const AuthProvider = ({ children }) => {
           const freshUser = { ...data, token: cachedUser.token };
           
           setUser(freshUser);
-          localStorage.setItem('userInfo', JSON.stringify(freshUser));
+          sessionStorage.setItem('userInfo', JSON.stringify(freshUser));
         } catch (err) {
-          localStorage.removeItem('userInfo');
+          sessionStorage.removeItem('userInfo');
           setUser(null);
         }
       }
@@ -34,7 +34,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     const { data } = await client.post('/auth/login', { email, password });
-    localStorage.setItem('userInfo', JSON.stringify(data));
+    sessionStorage.setItem('userInfo', JSON.stringify(data));
     setUser(data);
   };
 
@@ -43,7 +43,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
-    localStorage.removeItem('userInfo');
+    sessionStorage.removeItem('userInfo');
     setUser(null);
   };
 

@@ -1,12 +1,13 @@
 import { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import client from '../api/client';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Search, ArrowRight, Sparkles } from 'lucide-react';
 import { getCourseImage } from '../utils/imageMapper';
 
 export default function CourseGallery() {
   const { user, loading: authLoading } = useContext(AuthContext);
+  const navigate = useNavigate();
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('All');
@@ -67,7 +68,11 @@ export default function CourseGallery() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {courses.map(course => (
-            <div key={course._id} className="glass-card bg-white p-5 flex flex-col hover:-translate-y-2 hover:shadow-[0_15px_40px_-10px_rgba(16,185,129,0.2)] hover:border-emerald-500/30 transition-all duration-500 cursor-pointer group rounded-2xl">
+            <div 
+              key={course._id} 
+              onClick={() => navigate(`/courses/${course._id}`)}
+              className="glass-card bg-white p-5 flex flex-col hover:-translate-y-2 hover:shadow-[0_15px_40px_-10px_rgba(16,185,129,0.2)] hover:border-emerald-500/30 transition-all duration-500 cursor-pointer group rounded-2xl"
+            >
               
               <div className="relative h-56 w-full overflow-hidden rounded-xl mb-6 bg-slate-100 shadow-inner">
                 <img 

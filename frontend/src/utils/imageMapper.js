@@ -1,6 +1,70 @@
 export const getCourseImage = (course) => {
   if (!course || !course._id) return 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800';
   
+  if (course.title === "Advanced AI and Neural Mapping") {
+    return "/images/advanced_ai_brain.png";
+  }
+  
+  if (course.title && course.title.includes("Precision Web")) {
+    return "/images/precision_web_engineering.png";
+  }
+  
+  if (course.title && course.title.includes("Strategic Cyber")) {
+    return "/images/strategic_cybersecurity.png";
+  }
+
+  if (course.title && course.title.includes("Next-Gen Mobile")) {
+    return "/images/next_gen_mobile_automation.png";
+  }
+
+  if (course.title && course.title.includes("Quantum Computing")) {
+    return "/images/quantum_computing.png";
+  }
+
+  if (course.title && course.title.includes("Blockchain Architecture")) {
+    return "/images/blockchain_architecture.png";
+  }
+
+  if (course.title && course.title.includes("Cloud Native")) {
+    return "/images/cloud_native_architecture.png";
+  }
+
+  if (course.title && course.title.includes("Autonomous Robotics")) {
+    return "/images/autonomous_robotics.png";
+  }
+
+  if (course.title && course.title.includes("FinTech Engineering")) {
+    return "/images/fintech_engineering.png";
+  }
+
+  if (course.title && course.title.includes("Bioinformatics")) {
+    return "/images/bioinformatics_ai.png";
+  }
+
+  if (course.title && course.title.includes("Advanced UI/UX")) {
+    return "/images/ui_ux_animation.png";
+  }
+
+  if (course.title && course.title.includes("Rust")) {
+    return "/images/rust_systems_programming.png";
+  }
+
+  if (course.title && course.title.includes("Algorithmic Systems")) {
+    return "/images/algorithmic_systems_design.png";
+  }
+
+  if (course.title && course.title.includes("IoT Security")) {
+    return "/images/embedded_iot_security.png";
+  }
+
+  if (course.title && course.title.includes("LLM Prompt Engineering")) {
+    return "/images/prompt_engineering.png";
+  }
+
+  if (course.title && course.title.includes("Spatial Computing")) {
+    return "/images/spatial_computing.png";
+  }
+
   // Create a strong deterministic hash based on the unique course ID string to guarantee unique assignments
   const getHash = (str) => {
     let hash = 0;

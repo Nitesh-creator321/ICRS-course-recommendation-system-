@@ -1,9 +1,11 @@
 import { CheckCircle, Lock, PlayCircle, BookOpen } from 'lucide-react';
 import client from '../api/client';
 import { useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 export default function Roadmap({ curriculum, enrollment, onUpdate }) {
-  const currentProgressIndex = enrollment ? (enrollment.progressIndex || 0) : -1;
+  const { id: courseId } = useParams();
+  const currentProgressIndex = enrollment ? Math.max(0, enrollment.progressIndex === -1 ? 0 : enrollment.progressIndex) : -1;
   const isEnrolled = !!enrollment;
   const [loadingNode, setLoadingNode] = useState(null);
 
@@ -11,11 +13,10 @@ export default function Roadmap({ curriculum, enrollment, onUpdate }) {
     if (!enrollment || loadingNode !== null) return;
     try {
       setLoadingNode(nodeIndex);
-      await client.post('/enrollments/progress', { 
-        courseId: enrollment.course._id || enrollment.course, 
+      const { data } = await client.post(`/enrollments/${courseId}/complete-module`, { 
         nodeIndex 
       });
-      if (onUpdate) onUpdate();
+      if (onUpdate) onUpdate(data);
     } catch (err) {
       console.error(err);
     } finally {
@@ -29,18 +30,19 @@ export default function Roadmap({ curriculum, enrollment, onUpdate }) {
       <div className="absolute top-0 bottom-0 left-9 md:left-[3.25rem] lg:left-[3.75rem] w-1 bg-slate-100 rounded-full"></div>
       
       {/* Active progress line up to the current unlocked index */}
-      {isEnrolled && currentProgressIndex > 0 && (
+      {isEnrolled && (currentProgressIndex > 0 || enrollment.status === 'Completed') && (
         <div 
           className="absolute top-0 left-9 md:left-[3.25rem] lg:left-[3.75rem] w-1 bg-emerald-400 rounded-full shadow-[0_0_10px_rgba(52,211,153,0.5)] transition-all duration-1000"
-          style={{ height: `${(currentProgressIndex / curriculum.length) * 100}%` }}
+          style={{ height: `${enrollment.status === 'Completed' ? 100 : (currentProgressIndex / curriculum.length) * 100}%` }}
         ></div>
       )}
 
       <div className="space-y-12 relative z-10 w-full">
         {curriculum.map((node, index) => {
-          const isCompleted = isEnrolled && index < currentProgressIndex;
-          const isUnlocked = isEnrolled && index <= currentProgressIndex;
-          const isCurrent = isEnrolled && index === currentProgressIndex;
+          const courseCompleted = isEnrolled && enrollment.status === 'Completed';
+          const isCompleted = isEnrolled && (courseCompleted || index < currentProgressIndex);
+          const isUnlocked = isEnrolled && (courseCompleted || index <= currentProgressIndex);
+          const isCurrent = isEnrolled && !courseCompleted && index === currentProgressIndex;
           
           let nodeStatusColor = "border-slate-300 bg-white";
           let iconColor = "text-slate-400";
@@ -107,7 +109,7 @@ export default function Roadmap({ curriculum, enrollment, onUpdate }) {
                        <button 
                         onClick={() => handleMarkComplete(index)}
                         disabled={loadingNode !== null}
-                        className="w-full md:w-auto px-6 py-3 md:py-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm uppercase tracking-wider transition-all shadow-[0_5px_15px_rgba(16,185,129,0.3)] hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(16,185,129,0.4)] disabled:opacity-50 min-w-[200px]"
+                        className="w-full md:w-auto px-6 py-3 md:py-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm uppercase tracking-wider transition-all shadow-[0_5px_15px_rgba(16,185,129,0.3)] hover:shadow-lg disabled:opacity-50 active:scale-95 disabled:active:scale-100 min-w-[200px]"
                        >
                          {loadingNode === index ? 'Validating...' : 'Mark Module Complete'}
                        </button>
